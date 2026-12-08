@@ -369,9 +369,9 @@ function loadQuestion(index) {
       row.innerHTML = `
         <div style="font-weight: 600; font-size: 0.93rem; margin-bottom: 8px; color: #2b211a;">${sub.label}</div>
         <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem;">
-          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="1.0" ${savedMatrix[sub.key] === 1.0 ? "checked" : ""}> Sangat Suka (1.0)</label>
-          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.5" ${savedMatrix[sub.key] === 0.5 ? "checked" : ""}> Cukup Suka (0.5)</label>
-          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.0" ${savedMatrix[sub.key] === 0.0 ? "checked" : ""}> Tidak Suka (0.0)</label>
+          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="1.0" ${savedMatrix[sub.key] === 1.0 ? "checked" : ""}> Sangat Suka </label>
+          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.5" ${savedMatrix[sub.key] === 0.5 ? "checked" : ""}> Cukup Suka </label>
+          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.0" ${savedMatrix[sub.key] === 0.0 ? "checked" : ""}> Tidak Suka </label>
         </div>
       `;
       questionOptions.appendChild(row);
