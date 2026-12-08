@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasa Coffee Matcher - Sistem Pakar Rekomendasi Kopi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HOMEPAGE -->
+  <div id="homepage" class="container active">
+    <div class="card">
+      <h1>Yasa Coffee Matcher</h1>
+      <p class="subtitle">
+        Temukan racikan kopi susu ideal sesuai selera dan preferensi Anda menggunakan metode Forward Chaining &amp; Certainty Factor.
+      </p>
+
+      <div class="input-group">
+        <label for="userName">Nama Pelanggan:</label>
+        <input type="text" id="userName" placeholder="Masukkan nama Anda" autocomplete="off" />
+      </div>
+
+      <button id="startBtn" class="btn btn-primary">Mulai Temukan Minumanmu</button>
+    </div>
+  </div>
+
+  <!-- TAMPILAN KUESIONER -->
+  <div id="questionnaire" class="container">
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div class="card questionnaire-card">
+      <div class="question-header">
+        <span id="questionNumber" class="question-number">Pertanyaan 1 dari 12</span>
+        <span id="questionCategory" class="question-category">Kategori</span>
+        <h2 id="questionTitle" class="question-title">Judul Pertanyaan</h2>
+      </div>
+
+      <div class="single-choice-container">
+        <div id="questionOptions" class="question-options">
+        </div>
+      </div>
+
+      <div class="navigation-buttons">
+        <button id="prevBtn" class="btn btn-secondary">Sebelumnya</button>
+        <button id="nextBtn" class="btn btn-primary">Selanjutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAMPILAN HASIL REKOMENDASI -->
+  <div id="resultsPage" class="container">
+    <div class="card results-card">
+      <div class="results-header">
+        <span class="brand-badge">Hasil Analisis</span>
+        <h1 class="results-title">Rekomendasi Menu Kopi Anda</h1>
+        <p class="user-summary">
+          Pelanggan: <strong id="resultUserName">-</strong> &bull;
+          Preferensi: <span id="filterSummary">-</span>
+        </p>
+      </div>
+
+      <!-- Top 3 Menu Cards -->
+      <div class="cf-results">
+        <h2 id="topThreeTitle">Top 3 Menu Kopi Terbaik:</h2>
+        <div id="topThreeContainer" class="top-three-list">
+        </div>
+      </div>
+
+      <!-- Explanation Facility -->
+      <div class="recommendations">
+        <h2>Alasan Rekomendasi Menu:</h2>
+        <div id="recommendationContent" class="recommendation-content">
+          <p>Memuat penjelasan...</p>
+        </div>
+      </div>
+
+      <!-- Rincian Perhitungan CF -->
+      <details class="cf-math-details">
+        <summary>Lihat Rincian Perhitungan Certainty Factor (CF)</summary>
+        <div id="cfCalculationTable" class="cf-math-body"></div>
+      </details>
+
+      <!-- Tombol Aksi -->
+      <div class="result-actions">
+        <button id="restartBtn" class="btn btn-primary">Ulang Preferensi</button>
+        <button id="printBtn" class="btn btn-secondary">Cetak Hasil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NOTIFIKASI -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Perhatian</h2>
+      <p id="modalMessage">Pesan notifikasi</p>
+      <button id="modalBtn" class="btn btn-primary">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
