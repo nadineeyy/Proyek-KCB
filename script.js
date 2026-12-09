@@ -5,7 +5,6 @@ const coffeeMenus = [
     temps: ["Iced", "Hot"],
     hasFruit: false,
     sweetenerType: "none",
-    sweetenerPakar: 0.00,
     composition: "Espresso with art steamed milk (Ice 1:5 | Hot 1:8,5)",
     weights: [0.50, 0.20, 0.10, 1.00, 0.20, 0.00, 0.80, 0.50],
     explanation: "Cocok bagi pencinta kopi susu klasik yang tidak manis; meskipun diberi pemanis ringan, karakter kopinya tetap terasa slightly strong dan tidak tertutup rasa manis."
@@ -16,7 +15,6 @@ const coffeeMenus = [
     temps: ["Iced", "Hot"],
     hasFruit: false,
     sweetenerType: "none",
-    sweetenerPakar: 0.00,
     composition: "Espresso with bold foam steamed milk (Ice 1:4 | Hot 1:6)",
     weights: [0.70, 0.10, 0.20, 0.80, 0.10, 0.00, 0.60, 0.70],
     explanation: "Ideal untuk penikmat kopi susu dengan rasa kopi yang lebih strong, bold foam yang lembut, dan tanpa rasa manis."
@@ -27,7 +25,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "none",
-    sweetenerPakar: 0.00,
     composition: "Double Ristretto with Cold Creamy Milk",
     weights: [0.80, 0.50, 0.90, 1.00, 1.00, 1.00, 0.50, 1.00],
     explanation: "Dirancang untuk pencinta rasa kopi intens dari Double Ristretto yang berpadu dengan susu dingin yang sangat creamy dan kaya tekstur."
@@ -38,7 +35,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "gula_aren",
-    sweetenerPakar: 1.00,
     composition: "Espresso, brown sugar, creamy milk",
     weights: [0.30, 0.70, 0.70, 0.80, 0.80, 0.20, 0.80, 0.70],
     explanation: "Kopi susu creamy signature yang seimbang antara pahit kopi, manis alami gula aren (tanpa simple syrup), dan kelembutan susu."
@@ -49,7 +45,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "dolce",
-    sweetenerPakar: 0.60,
     composition: "Espresso, dolce, creamy milk",
     weights: [0.40, 0.60, 0.80, 0.70, 0.60, 0.10, 0.80, 0.90],
     explanation: "Pilihan tepat untuk pencinta kopi susu klasik yang kental dan sangat creamy dengan rasa manis lembut dari susu kental manis (dolce)."
@@ -60,7 +55,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "salted_caramel",
-    sweetenerPakar: 0.70,
     composition: "Espresso, salted caramel, creamy milk, topped with creamy espresso",
     weights: [0.25, 0.80, 0.80, 0.50, 0.50, 0.40, 0.70, 0.90],
     explanation: "Menghadirkan perpaduan kopi susu manis dan creamy dengan sentuhan gurih dari sirup salted caramel serta topping creamy espresso."
@@ -71,7 +65,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "earl_grey",
-    sweetenerPakar: 0.90,
     composition: "Espresso, homemade earl grey syrup, creamy milk, topped with creamy espresso",
     weights: [0.30, 0.60, 0.60, 0.80, 0.80, 0.80, 0.80, 0.70],
     explanation: "Kopi susu creamy yang tidak terlalu manis dengan aroma teh bergamot Earl Grey yang aromatik dan keseimbangan rasa kopi-teh yang unik."
@@ -82,7 +75,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "popcorn",
-    sweetenerPakar: 0.00,
     composition: "Espresso, popcorn syrup, creamy milk, topped with popcorn",
     weights: [0.20, 0.85, 0.80, 0.30, 0.30, 0.60, 0.50, 0.95],
     explanation: "Varian paling creamy dan manis dengan sensasi aroma popcorn karamel cokelat dan rasa kopi yang lembut."
@@ -93,7 +85,6 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: false,
     sweetenerType: "pistachio",
-    sweetenerPakar: 0.70,
     composition: "Espresso, pistachio, creamy milk",
     weights: [0.30, 0.60, 0.60, 0.50, 0.50, 0.70, 0.80, 0.70],
     explanation: "Kopi susu creamy yang simpel namun berkarakter dengan cita rasa manis gurih kacang pistachio."
@@ -104,12 +95,23 @@ const coffeeMenus = [
     temps: ["Iced"],
     hasFruit: true,
     sweetenerType: "strawberry",
-    sweetenerPakar: 1.00,
     composition: "Espresso, homemade strawberry jam, creamy milk, topped with creamy strawberry",
     weights: [0.20, 0.80, 0.50, 0.40, 0.40, 0.50, 0.60, 0.50],
     explanation: "Varian kopi susu unik dengan selai stroberi buatan sendiri yang memberikan kesegaran rasa manis fruity."
   }
 ];
+
+// CF Pakar untuk indikator ke-9 (Kesesuaian Pemanis Tambahan), sesuai tabel CF Pakar di PPT.
+// K1-K3 (sweetenerType "none") tidak punya baris pemanis; K8 bernilai 0 sehingga tidak berkontribusi.
+const sweetenerExpertCF = {
+  gula_aren: 1.00,      // K4  Yasa Latte
+  dolce: 0.60,          // K5  Spanish Latte
+  salted_caramel: 0.70, // K6  Salted Caramel Latte
+  earl_grey: 0.90,      // K7  Earl Grey Latte
+  popcorn: 0.00,        // K8  Popcorn Latte
+  pistachio: 0.70,      // K9  Pistachio Latte
+  strawberry: 1.00      // K10 Berry Latte
+};
 
 // =====  DATA PERTANYAAN KUESIONER PREFERENSI  =====
 const indicatorNames = [
@@ -369,9 +371,9 @@ function loadQuestion(index) {
       row.innerHTML = `
         <div style="font-weight: 600; font-size: 0.93rem; margin-bottom: 8px; color: #2b211a;">${sub.label}</div>
         <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem;">
-          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="1.0" ${savedMatrix[sub.key] === 1.0 ? "checked" : ""}> Sangat Suka </label>
-          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.5" ${savedMatrix[sub.key] === 0.5 ? "checked" : ""}> Cukup Suka </label>
-          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.0" ${savedMatrix[sub.key] === 0.0 ? "checked" : ""}> Tidak Suka </label>
+          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="1.0" ${savedMatrix[sub.key] === 1.0 ? "checked" : ""}> Sangat Suka (1.0)</label>
+          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.5" ${savedMatrix[sub.key] === 0.5 ? "checked" : ""}> Cukup Suka (0.5)</label>
+          <label style="cursor:pointer;"><input type="radio" name="sub_${sub.key}" value="0.0" ${savedMatrix[sub.key] === 0.0 ? "checked" : ""}> Tidak Suka (0.0)</label>
         </div>
       `;
       questionOptions.appendChild(row);
@@ -477,6 +479,8 @@ function calculateAndShowResults() {
     }
   });
 
+  // P5 (pemanis tambahan secara umum) tetap dicatat, tetapi tidak masuk perhitungan CF
+  // karena pada perhitungan manual yang dipakai hanya nilai varian spesifik dari P6.
   const sweetenerMatrix = answers[5];
 
   const evaluatedMenus = filteredMenus.map((menu) => {
@@ -493,23 +497,19 @@ function calculateAndShowResults() {
       });
     }
 
-    // Indikator 9 (Kesesuaian Pemanis Tambahan): CF User diambil dari nilai varian
-    // perasa spesifik pada P6, CF Pakar dari tabel pakar (sweetenerPakar).
-    // Menu tanpa pemanis tambahan (CF Pakar = 0) tidak diperhitungkan (baris kosong seperti di PPT).
-    const cfSweetenerPakar = menu.sweetenerPakar;
-    const cfSweetenerUser = cfSweetenerPakar === 0
-      ? null
-      : (sweetenerMatrix[menu.sweetenerType] ?? 0.0);
-    const cfSweetenerPar = cfSweetenerUser === null
-      ? 0
-      : Number((cfSweetenerUser * cfSweetenerPakar).toFixed(6));
-    parallelList.push({
-      label: "9. Kesesuaian Pemanis Tambahan (P6)",
-      cfUser: cfSweetenerUser,
-      cfPakar: cfSweetenerPakar,
-      cfParallel: cfSweetenerPar,
-      skipped: cfSweetenerUser === null
-    });
+    // Indikator 9: Kesesuaian Pemanis.
+    // CF User = nilai varian perasa pada P6, CF Pakar = nilai per menu (sweetenerExpertCF).
+    // Menu tanpa pemanis (K1-K3) dan K8 (CF Pakar 0) tidak punya baris ini.
+    const cfSweetenerPakar = sweetenerExpertCF[menu.sweetenerType] ?? 0.0;
+    if (cfSweetenerPakar > 0) {
+      const cfSweetenerUser = sweetenerMatrix[menu.sweetenerType] ?? 0.0;
+      parallelList.push({
+        label: "9. Kesesuaian Pemanis (P6)",
+        cfUser: cfSweetenerUser,
+        cfPakar: cfSweetenerPakar,
+        cfParallel: Number((cfSweetenerUser * cfSweetenerPakar).toFixed(6))
+      });
+    }
 
     let cfCombine = parallelList[0].cfParallel;
     for (let j = 1; j < parallelList.length; j++) {
@@ -527,13 +527,15 @@ function calculateAndShowResults() {
       parallelList,
       combineSteps,
       finalCF: cfCombine,
-      // pembulatan half-up agar konsisten dengan perhitungan manual (mis. 94.085 -> 94.09)
+      // dibulatkan dari 6 desimal (sama seperti perhitungan manual) agar 0.940850 tampil 94.09%, bukan 94.08%
       percentage: (Math.round(Math.round(cfCombine * 1e6) / 100) / 100).toFixed(2)
     };
   });
 
   evaluatedMenus.sort((a, b) => b.finalCF - a.finalCF);
-  const topMenus = evaluatedMenus.slice(0, 3);
+  // Menu dengan CF akhir 0 berarti tidak ada satu pun bukti kesukaan yang cocok,
+  // jadi tidak boleh ikut direkomendasikan (kalau tidak, urutannya hanya mengikuti urutan K1, K2, K3...).
+  const topMenus = evaluatedMenus.filter((m) => m.finalCF > 0).slice(0, 3);
 
   renderResults(selectedTemp, fruitPref, filteredMenus.length, userCF8, topMenus);
 }
@@ -546,6 +548,30 @@ function renderResults(temp, fruitPref, passedCount, userCF8, topMenus) {
   resultUserName.textContent = userName;
   const fruitText = fruitPref === "avoid_fruit" ? "Tanpa Rasa Buah" : "Semua Varian Rasa";
   filterSummary.textContent = `${temp} • ${fruitText} `;
+
+  // Kasus: semua jawaban "Tidak Suka" (CF User = 0 semua) -> belum ada menu yang bisa direkomendasikan
+  if (topMenus.length === 0) {
+    if (topThreeTitle) topThreeTitle.textContent = "Belum Ada Rekomendasi";
+    topThreeContainer.innerHTML = `
+      <div class="menu-result-item">
+        <div class="menu-rank-title">Preferensi Anda belum cukup untuk menentukan menu</div>
+        <div class="menu-meta" style="margin-top:8px; margin-bottom:0;">
+          Semua jawaban Anda bernilai <strong>Tidak Suka</strong> (CF = 0), sehingga tidak ada menu
+          yang memiliki tingkat keyakinan di atas 0%.
+        </div>
+      </div>`;
+    recommendationContent.innerHTML = `
+      <p>Sistem pakar menghitung kecocokan dari <strong>kesukaan</strong> Anda terhadap karakter rasa.
+      Jika semua karakter dijawab <em>Tidak Suka</em>, tidak ada bukti yang bisa dikombinasikan.</p>
+      <ul>
+        <li>Klik <strong>Ulangi Tes</strong>, lalu pilih minimal satu karakter rasa dengan jawaban
+        <em>Cukup Suka</em> atau <em>Sangat Suka</em>.</li>
+        ${temp === "Hot" ? "<li>Untuk penyajian panas hanya tersedia Latte dan Cappuccino, coba juga pilih Iced agar pilihan menu lebih banyak.</li>" : ""}
+      </ul>`;
+    cfCalculationTable.innerHTML = `<p><strong>Vektor CF User 8 Indikator Utama:</strong> [${userCF8.join(", ")}]</p>
+      <p style="margin-top:8px;">Semua CF Paralel bernilai 0, sehingga CF Combine seluruh menu = 0.</p>`;
+    return;
+  }
 
   if (topThreeTitle) {
   topThreeTitle.textContent = `Top ${topMenus.length} Menu Kopi Terbaik:`;
@@ -618,22 +644,16 @@ function renderResults(temp, fruitPref, passedCount, userCF8, topMenus) {
     `;
 
     menu.parallelList.forEach((row, rIdx) => {
-      const step = rIdx === 0 ? null : menu.combineSteps[rIdx - 1];
-      let combText;
-      if (row.skipped) {
-        combText = `Tidak diperhitungkan (CF Pakar = 0) → ${step.value.toFixed(6)}`;
-      } else if (rIdx === 0) {
-        combText = `Awal = ${row.cfParallel.toFixed(4)}`;
-      } else {
-        combText = `${step.step} = ${step.value.toFixed(6)}`;
-      }
+      const combText = rIdx === 0
+        ? `Awal = ${row.cfParallel.toFixed(4)}`
+        : `${menu.combineSteps[rIdx - 1].step} = ${menu.combineSteps[rIdx - 1].value.toFixed(6)}`;
 
       mathHtml += `
         <tr>
           <td>${row.label}</td>
-          <td>${row.skipped ? "-" : row.cfUser}</td>
-          <td>${row.skipped ? "-" : row.cfPakar.toFixed(2)}</td>
-          <td>${row.skipped ? "-" : row.cfParallel.toFixed(4)}</td>
+          <td>${row.cfUser}</td>
+          <td>${row.cfPakar.toFixed(2)}</td>
+          <td>${row.cfParallel.toFixed(4)}</td>
           <td>${combText}</td>
         </tr>
       `;
