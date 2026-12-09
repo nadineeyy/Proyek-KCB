@@ -556,7 +556,7 @@ function renderResults(temp, fruitPref, passedCount, userCF8, topMenus) {
       <div class="menu-result-item">
         <div class="menu-rank-title">Preferensi Anda belum cukup untuk menentukan menu</div>
         <div class="menu-meta" style="margin-top:8px; margin-bottom:0;">
-          Semua jawaban Anda bernilai <strong>Tidak Suka</strong> (CF = 0), sehingga tidak ada menu
+          Semua jawaban Anda bernilai <strong>Tidak Suka</strong>, sehingga tidak ada menu
           yang memiliki tingkat keyakinan di atas 0%.
         </div>
       </div>`;
